@@ -24,7 +24,8 @@ No plugin has been released yet. The changes below are on `main`.
   fails open when TokenSave is missing, too old or slow. Install by copying the
   file into an OpenCode plugin directory; the MCP server and rules still come
   from `tokensave install --agent opencode`. Requires a TokenSave CLI with the
-  hook command (tokensave-cli#1447). Not yet tested in a real OpenCode session.
+  hook command (tokensave-cli#1447). Tested in a real OpenCode 2.5.1 session
+  on macOS; OpenCode 1 is tested against the plugin contract only.
   See the [plugin README](opencode/README.md).
 - **Claude Code plugin (preview, `claude-code` 0.1.0).** A native Claude Code
   plugin that starts the TokenSave MCP server (`tokensave serve`) and registers

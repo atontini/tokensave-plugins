@@ -45,7 +45,7 @@ Delete the copied `tokensave-guardrail.ts`. The `tokensave` executable, its sett
 
 ## Known limitations
 
-- **Not tested in a real OpenCode session yet.** The tests exercise both entry points against the OpenCode plugin contract (`@opencode/plugin` 2.5.1 types and the V1 migration guide) and the real CLI decision, not a running OpenCode.
+- **Real sessions tested on OpenCode 2.5.1 only (macOS).** OpenCode 1 (`server()`) is tested against the plugin contract (V1 migration guide) and the CLI decision, not a running OpenCode 1.
 - **OpenCode 1 before 1.18.29** cannot load an object default export.
 - **Subagent tool calls** may not reach plugin hooks in OpenCode 1 ([anomalyco/opencode#5894](https://github.com/anomalyco/opencode/issues/5894)).
 - **Hidden CLI command.** `hook-opencode-pre-tool-use` is hidden in `tokensave --help` and not yet a documented stable interface ([tokensave-cli#1340](https://github.com/tokensave-dev/tokensave-cli/issues/1340)).
