@@ -17,7 +17,7 @@ The goal is to make TokenSave integration seamless, reliable and transparent wit
 | GitHub Copilot CLI | Native plugin | Planned |
 | Pi | Native extension | Planned |
 | Cursor | Native integration | Planned |
-| OpenCode | Native plugin | Planned |
+| OpenCode | Native plugin | Preview, guardrail only ([details](opencode/README.md)) |
 
 ### Compatibility matrix
 
@@ -26,8 +26,11 @@ Statuses: Supported, Partial, Unsupported, Untested, Broken. "Supported" is used
 | Agent | Plugin version | TokenSave CLI | Agent version | Install / uninstall | MCP | Hooks | Rules | Auto-init | Upgrade from `tokensave install` | Linux | macOS | Windows | Automated tests | Real session |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Claude Code | 0.1.0 | 7.18.1, 7.19.1 | 2.1.337 | Partial | Partial | Partial | Unsupported | Unsupported | Partial (manual) | Partial | Partial | Untested | Static, validate, hook smoke | Untested |
+| OpenCode | 0.1.0 | Unreleased (needs `hook-opencode-pre-tool-use`) | 2.5.1; 1.18.29+ (untested) | Partial (manual) | Unsupported (via `tokensave install`) | Partial | Unsupported (via `tokensave install`) | Unsupported | Not needed | Untested | Partial | Untested | Plugin contract, relay, CLI decision | Partial (2.5.1, macOS) |
 
 Claude Code notes: on Linux, the plugin was installed, installed again (no duplicate) and uninstalled from a local marketplace in an isolated Claude Code config. Installing from the GitHub marketplace is untested. MCP and hooks are checked by `claude plugin validate --strict`, by an MCP handshake with the declared server command, and by running the hook commands against the real CLI. CI runs the hook and MCP tests on Linux and macOS (Apple Silicon), runs the static tests on Windows, and builds and tests the preview native binary (`claude-code/native/`) on Linux, macOS and Windows (the plugin itself still invokes the CLI). They are Partial because no real session has been tested and the hook commands are not yet a documented CLI interface. Upgrading from `tokensave install` requires the manual steps in the plugin README. See the [plugin's known limitations](claude-code/README.md#known-limitations).
+
+OpenCode notes: the plugin is the search guardrail only; the MCP server and rules still come from `tokensave install --agent opencode`, so there is nothing to migrate or duplicate. Both entry points (`setup`, `server`) are tested against the OpenCode plugin contract, and the relay is tested with a fake CLI. On macOS, a real OpenCode 2.5.1 session (`opencode run`) loaded the plugin from a project's `.opencode/plugins/` and, with a TokenSave CLI build that has `hook-opencode-pre-tool-use`, blocked a native `grep` and a `shell` `grep -rn` symbol search, allowed `read` and the TokenSave MCP tools, and let the same `grep` through with TokenSave 7.19.1. OpenCode 1 and Linux have no real-session test yet. Hooks are Partial because the hook command is unreleased. See the [plugin's known limitations](opencode/README.md#known-limitations).
 
 ## Features
 
@@ -105,7 +108,8 @@ tokensave-plugins/
 │   └── marketplace.json          # Claude Code marketplace manifest
 ├── .github/
 │   └── workflows/
-│       └── claude-code.yml       # Static, native binary, validation and CLI smoke CI
+│       ├── claude-code.yml       # Static, native binary, validation and CLI smoke CI
+│       └── opencode.yml          # OpenCode plugin tests (Node built-in runner)
 ├── claude-code/
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Claude Code plugin manifest
@@ -118,7 +122,11 @@ tokensave-plugins/
 ├── codex/                        # Planned
 ├── copilot/                      # Planned
 ├── cursor/                       # Planned
-├── opencode/                     # Planned
+├── opencode/
+│   ├── tokensave-guardrail.ts    # Search guardrail plugin (OpenCode 1 and 2)
+│   ├── package.json
+│   ├── AGENTS.md
+│   └── README.md
 ├── pi/                           # Planned
 ├── shared/                       # Reserved for shared cross-agent utilities
 ├── tests/
@@ -148,6 +156,7 @@ tokensave --version
 ### Agent Plugins
 
 - [Claude Code](claude-code/README.md) (preview)
+- [OpenCode](opencode/README.md) (preview, search guardrail only)
 
 Instructions for other agents will be added as each plugin becomes available.
 
@@ -207,7 +216,7 @@ Testing should cover:
 - [ ] Implement the GitHub Copilot CLI plugin.
 - [ ] Implement the Pi extension.
 - [ ] Implement the Cursor integration.
-- [ ] Implement the OpenCode plugin.
+- [ ] Implement the OpenCode plugin (search guardrail preview available).
 - [ ] Add automated cross-platform integration tests.
 - [ ] Establish independent plugin release pipelines.
 - [ ] Publish plugins to official agent marketplaces.

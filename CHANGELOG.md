@@ -14,6 +14,19 @@ No plugin has been released yet. The changes below are on `main`.
 
 ### Added
 
+- **OpenCode search guardrail plugin (preview, `opencode` 0.1.0).**
+  `opencode/tokensave-guardrail.ts` blocks native `grep`, `glob`, `bash`
+  (OpenCode 1) and `shell` (OpenCode 2) calls that look like code-symbol
+  searches, with the redirect the TokenSave CLI decides through
+  `tokensave hook-opencode-pre-tool-use`. One default export serves OpenCode 2
+  (`setup`) and OpenCode 1.18.29 and newer (`server`). It needs no packages,
+  runs `tokensave` from `PATH` without a shell, probes the command once and
+  fails open when TokenSave is missing, too old or slow. Install by copying the
+  file into an OpenCode plugin directory; the MCP server and rules still come
+  from `tokensave install --agent opencode`. Requires a TokenSave CLI with the
+  hook command (tokensave-cli#1447). Tested in a real OpenCode 2.5.1 session
+  on macOS; OpenCode 1 is tested against the plugin contract only.
+  See the [plugin README](opencode/README.md).
 - **Claude Code plugin (preview, `claude-code` 0.1.0).** A native Claude Code
   plugin that starts the TokenSave MCP server (`tokensave serve`) and registers
   the same search-guidance hooks as `tokensave install --agent claude`. Claude

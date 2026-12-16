@@ -1,0 +1,25 @@
+{
+  "name": "@tokensave/opencode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TokenSave search guardrail for OpenCode: redirects native code-symbol searches to the TokenSave MCP tools. Requires the tokensave CLI on PATH.",
+  "type": "module",
+  "exports": {
+    ".": "./tokensave-guardrail.ts"
+  },
+  "files": [
+    "tokensave-guardrail.ts",
+    "README.md"
+  ],
+  "engines": {
+    "opencode": ">=1.18.29"
+  },
+  "keywords": ["tokensave", "opencode", "opencode-plugin", "code-search"],
+  "homepage": "https://github.com/tokensave-dev/tokensave-plugins/tree/main/opencode",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tokensave-dev/tokensave-plugins.git",
+    "directory": "opencode"
+  },
+  "license": "MIT"
+}
