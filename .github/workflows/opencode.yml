@@ -22,16 +22,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        include:
-          # Hosted macOS arm64 runners are often unavailable for capacity
-          # reasons ("job was not acquired by Runner"), which failed whole
-          # runs whose tests had passed. The macOS job still runs and reports
-          # its result, but does not fail the workflow.
-          - os: macos-latest
-            non-blocking: true
+        # macos-15 (arm64) instead of macos-latest: macos-latest now points to
+        # the newest macOS 26 image, whose hosted runner pool is often
+        # exhausted ("The job was not acquired by Runner"). The suite only
+        # needs Node, so the macOS version does not matter.
+        os: [ubuntu-latest, macos-15, windows-latest]
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.non-blocking == true }}
     # The suite finishes in under a minute; fail fast if a runner hangs.
     timeout-minutes: 10
     steps:
