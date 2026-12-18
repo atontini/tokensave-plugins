@@ -4,7 +4,7 @@ All notable changes to this repository are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Each plugin follows [Semantic Versioning](https://semver.org/) independently and
-is released with a `<plugin>/vX.Y.Z` tag (see [AGENTS.md](AGENTS.md#versioning)).
+is released with a `<plugin>/vX.Y.Z` tag (see [release guidance](AGENTS-releases.md#versioning)).
 A released plugin gets its own section, titled with the plugin and its version,
 for example `## [claude-code 0.1.0] - 2026-12-20`.
 
