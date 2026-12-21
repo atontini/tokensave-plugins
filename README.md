@@ -100,15 +100,17 @@ All indexing, parsing, search, storage, MCP protocol handling and hook decision 
 
 ## Repository Structure
 
-Current repository layout (`shared/` and agent folders other than `claude-code/` currently hold only their `AGENTS.md` guidelines until those parts are implemented):
+Current repository layout:
 
 ```text
 tokensave-plugins/
+├── .agents/plugins/              # Codex marketplace manifest
 ├── .claude-plugin/
 │   └── marketplace.json          # Claude Code marketplace manifest
 ├── .github/
 │   └── workflows/
 │       ├── claude-code.yml       # Static, native binary, validation and CLI smoke CI
+│       ├── codex.yml             # Native build and CLI integration tests
 │       └── opencode.yml          # OpenCode plugin tests (Node built-in runner)
 ├── claude-code/
 │   ├── .claude-plugin/
@@ -119,7 +121,7 @@ tokensave-plugins/
 │   ├── native/                   # Preview Rust binary (`tokensave-claude-code`) linking `tokensave-mcp`
 │   ├── AGENTS.md
 │   └── README.md
-├── codex/                        # Planned
+├── codex/                        # Native MCP plugin and code exploration skill
 ├── copilot/                      # Planned
 ├── cursor/                       # Planned
 ├── opencode/
@@ -141,13 +143,11 @@ tokensave-plugins/
 
 ### Prerequisites
 
-- A compatible version of TokenSave CLI.
+- A compatible version of TokenSave CLI for plugins that use it.
 - A supported AI coding agent.
 - Git.
 
-Install TokenSave by following the instructions in the [TokenSave repository](https://github.com/tokensave-dev/tokensave-cli).
-
-Verify your installation:
+If your plugin requires the CLI, install it by following the instructions in the [TokenSave repository](https://github.com/tokensave-dev/tokensave-cli), then verify the CLI installation.
 
 ```bash
 tokensave --version
@@ -156,6 +156,7 @@ tokensave --version
 ### Agent Plugins
 
 - [Claude Code](claude-code/README.md) (preview)
+- [Codex](codex/README.md) (preview, native MCP server and skill)
 - [OpenCode](opencode/README.md) (preview, search guardrail only)
 
 Instructions for other agents will be added as each plugin becomes available.
@@ -212,7 +213,7 @@ Testing should cover:
 
 - [ ] Define shared plugin integration contracts.
 - [ ] Implement the Claude Code plugin (preview available).
-- [ ] Implement the Codex plugin.
+- [ ] Implement the Codex plugin (preview available).
 - [ ] Implement the GitHub Copilot CLI plugin.
 - [ ] Implement the Pi extension.
 - [ ] Implement the Cursor integration.

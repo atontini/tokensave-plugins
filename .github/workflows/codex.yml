@@ -1,0 +1,83 @@
+name: codex
+
+on:
+  pull_request:
+    paths:
+      - ".agents/plugins/marketplace.json"
+      - "codex/**"
+      - "tests/codex/**"
+      - ".github/workflows/codex.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".agents/plugins/marketplace.json"
+      - "codex/**"
+      - "tests/codex/**"
+      - ".github/workflows/codex.yml"
+
+permissions:
+  contents: read
+
+env:
+  CODEX_VERSION: "0.179.0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  plugin:
+    name: plugin (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            codex-target: x86_64-unknown-linux-musl
+            codex-sha256: 8b465d21c85547983e2b4c789f5c05075b746fcff7cd67455b65481c78c93e74
+          - os: macos-15
+            codex-target: aarch64-apple-darwin
+            codex-sha256: 284f2bc9c57035c21502ccbec64ffee0f3b10f869f84c639b2cfaf636c9bfb60
+          - os: windows-latest
+            codex-target: x86_64-pc-windows-msvc
+            codex-sha256: a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install Codex CLI (Linux and macOS)
+        if: runner.os != 'Windows'
+        env:
+          CODEX_TARGET: ${{ matrix.codex-target }}
+          CODEX_SHA256: ${{ matrix.codex-sha256 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/codex-bin"
+          curl --fail --location --silent --show-error \
+            "https://github.com/openai/codex/releases/download/rust-v${CODEX_VERSION}/codex-${CODEX_TARGET}.tar.gz" \
+            --output "$RUNNER_TEMP/codex.tar.gz"
+          echo "$CODEX_SHA256  $RUNNER_TEMP/codex.tar.gz" | shasum -a 256 --check
+          tar -xzf "$RUNNER_TEMP/codex.tar.gz" -C "$RUNNER_TEMP/codex-bin"
+          mv "$RUNNER_TEMP/codex-bin/codex-${CODEX_TARGET}" "$RUNNER_TEMP/codex-bin/codex"
+          echo "$RUNNER_TEMP/codex-bin" >> "$GITHUB_PATH"
+      - name: Install Codex CLI (Windows)
+        if: runner.os == 'Windows'
+        env:
+          CODEX_TARGET: ${{ matrix.codex-target }}
+          CODEX_SHA256: ${{ matrix.codex-sha256 }}
+        run: |
+          $bin = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/codex-bin"
+          $exe = Join-Path $bin.FullName "codex.exe"
+          Invoke-WebRequest "https://github.com/openai/codex/releases/download/rust-v${env:CODEX_VERSION}/codex-${env:CODEX_TARGET}.exe" -OutFile $exe
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $env:CODEX_SHA256) {
+            throw "Codex CLI checksum mismatch"
+          }
+          $bin.FullName >> $env:GITHUB_PATH
+      - name: Validate formatting and build the native server
+        working-directory: codex/native
+        run: |
+          cargo fmt --check
+          cargo build --locked --target-dir ../../target
+      - name: Test installation and MCP discovery
+        shell: bash
+        run: |
+          export PATH="$PWD/target/debug:$PATH"
+          codex --version
+          command -v tokensave-codex
+          python -m unittest discover -s tests/codex -v

@@ -22,3 +22,13 @@ Tests whose tool is missing are skipped, not failed. Smoke tests run in temporar
 ```bash
 python3 -m unittest discover -s tests/claude-code -p 'test_*.py' -v
 ```
+
+## Codex
+
+Build the native server with `cargo build --manifest-path codex/native/Cargo.toml --locked --target-dir target`, then put `target/debug` and Codex CLI 0.179.0 on `PATH` and run:
+
+```bash
+python3 -m unittest discover -s tests/codex -v
+```
+
+The tests use an isolated Codex home to exercise install, reinstall, legacy server precedence, removal, and MCP and skill discovery through Codex. They require no Codex account or model calls.

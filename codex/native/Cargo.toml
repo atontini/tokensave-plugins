@@ -1,0 +1,16 @@
+[package]
+name = "tokensave-codex"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95.0"
+description = "Native MCP server for the TokenSave Codex plugin"
+license = "MIT"
+repository = "https://github.com/tokensave-dev/tokensave-plugins"
+publish = false
+
+[dependencies]
+# Keep the Core pin aligned with tokensave-mcp and enable the parsers needed
+# to refresh indexes built by the full CLI.
+tokensave-core = "=0.1.9"
+tokensave-mcp = "=0.2.7"
+tokio = { version = "1", features = ["rt-multi-thread"] }
