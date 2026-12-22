@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import threading
+import time
 import unittest
 
 
@@ -80,6 +81,7 @@ class CodexTests(unittest.TestCase):
         self.codex("plugin", "add", PLUGIN, "--json")
         subprocess.run(["git", "init", "--quiet"], cwd=self.project, env=self.env,
                        check=True, timeout=30)
+        (self.project / ".gitignore").write_text(".tokensave/\n", encoding="utf-8")
         (self.project / "example.py").write_text("def sample_symbol():\n    return 42\n", encoding="utf-8")
         with tempfile.TemporaryFile(mode="w+") as errors, subprocess.Popen(
             [CODEX, "app-server", "--listen", "stdio://"], cwd=self.project.parent, env=self.env,
@@ -102,8 +104,13 @@ class CodexTests(unittest.TestCase):
 
             def request(request_id, method, params):
                 send({"id": request_id, "method": method, "params": params})
+                deadline = time.monotonic() + 40
                 while True:
-                    line = messages.get(timeout=40)
+                    try:
+                        line = messages.get(timeout=max(0, deadline - time.monotonic()))
+                    except queue.Empty:
+                        errors.seek(0)
+                        self.fail(f"Codex timed out on request {request_id} ({method})\n{errors.read()}")
                     self.assertIsNotNone(line, "Codex app-server exited")
                     message = json.loads(line)
                     if message.get("id") == request_id:
