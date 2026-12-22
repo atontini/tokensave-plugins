@@ -137,7 +137,9 @@ class CodexTests(unittest.TestCase):
                 })
                 self.assertEqual(outside["structuredContent"]["error"]["code"], "UNAUTHORIZED_TARGET")
                 init = request(6, "mcpServer/tool/call", {
-                    **tool_call, "tool": "tokensave_init", "arguments": {"path": str(self.project)},
+                    **tool_call, "tool": "tokensave_init",
+                    # The fixture already ignores .tokensave via .gitignore.
+                    "arguments": {"path": str(self.project), "git_exclude": False},
                 })
                 self.assertFalse(init.get("isError"), init)
                 search = request(7, "mcpServer/tool/call", {
