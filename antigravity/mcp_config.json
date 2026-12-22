@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "graph": {
+      "command": "tokensave-antigravity",
+      "args": []
+    }
+  }
+}

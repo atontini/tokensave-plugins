@@ -1,0 +1,43 @@
+name: antigravity
+
+on:
+  pull_request:
+    paths:
+      - "antigravity/**"
+      - "tests/antigravity/**"
+      - ".github/workflows/antigravity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "antigravity/**"
+      - "tests/antigravity/**"
+      - ".github/workflows/antigravity.yml"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  plugin:
+    name: native MCP (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate formatting and build the native server
+        working-directory: antigravity/native
+        run: |
+          cargo fmt --check
+          cargo build --locked
+      - name: Test plugin wiring and stdio MCP
+        shell: bash
+        run: |
+          export PATH="$PWD/target/debug:$PATH"
+          command -v tokensave-antigravity
+          python -m unittest discover -s tests/antigravity -v

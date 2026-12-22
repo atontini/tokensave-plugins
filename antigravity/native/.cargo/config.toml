@@ -1,0 +1,3 @@
+[build]
+# Keep build outputs outside the directory Antigravity copies on install.
+target-dir = "../../target"
