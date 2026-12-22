@@ -1,0 +1,10 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tokensave",
+  "displayName": "TokenSave",
+  "description": "Explore indexed repositories with the local TokenSave code graph.",
+  "version": "0.1.0",
+  "author": { "name": "TokenSave" },
+  "repository": "https://github.com/tokensave-dev/tokensave-plugins",
+  "license": "MIT"
+}

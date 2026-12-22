@@ -112,6 +112,7 @@ tokensave-plugins/
 │       ├── claude-code.yml       # Static, native binary, validation and CLI smoke CI
 │       ├── codex.yml             # Native build and CLI integration tests
 │       └── opencode.yml          # OpenCode plugin tests (Node built-in runner)
+├── antigravity/                  # Native MCP plugin, rules, and skill
 ├── claude-code/
 │   ├── .claude-plugin/
 │   │   └── plugin.json           # Claude Code plugin manifest
@@ -155,6 +156,7 @@ tokensave --version
 
 ### Agent Plugins
 
+- [Antigravity](antigravity/README.md) (preview)
 - [Claude Code](claude-code/README.md) (preview)
 - [Codex](codex/README.md) (preview, native MCP server and skill)
 - [OpenCode](opencode/README.md) (preview, search guardrail only)
@@ -212,6 +214,7 @@ Testing should cover:
 ## Roadmap
 
 - [ ] Define shared plugin integration contracts.
+- [ ] Implement the Antigravity plugin (preview available).
 - [ ] Implement the Claude Code plugin (preview available).
 - [ ] Implement the Codex plugin (preview available).
 - [ ] Implement the GitHub Copilot CLI plugin.

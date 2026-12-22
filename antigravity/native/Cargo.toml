@@ -1,0 +1,15 @@
+[package]
+name = "tokensave-antigravity"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95.0"
+description = "Native MCP server for the TokenSave Antigravity plugin"
+license = "MIT"
+repository = "https://github.com/tokensave-dev/tokensave-plugins"
+publish = false
+
+[dependencies]
+# Align with tokensave-mcp and enable the parsers used by existing indexes.
+tokensave-core = "=0.1.9"
+tokensave-mcp = "=0.2.7"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

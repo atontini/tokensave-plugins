@@ -66,6 +66,11 @@ No plugin has been released yet. The changes below are on `main`.
   published yet, and the plugin still calls the `tokensave` CLI.
   ([#20](https://github.com/tokensave-dev/tokensave-plugins/issues/20))
 
+- **Antigravity plugin (preview).** Install the local native MCP server,
+  repository exploration rules, and TokenSave skill through the Antigravity
+  plugin manager. Build the separately installed server from `antigravity/native`.
+  See the [Antigravity plugin README](antigravity/README.md).
+
 ### Changed
 
 - The native Claude Code binary uses TokenSave MCP 0.2.7 and Core 0.1.9.
