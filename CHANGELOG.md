@@ -14,6 +14,11 @@ No plugin has been released yet. The changes below are on `main`.
 
 ### Added
 
+- **Codex plugin (preview).** Install the TokenSave marketplace plugin for
+  a local MCP server and code exploration skill. Build the separately installed
+  native server from `codex/native`; it uses `tokensave-mcp` directly.
+  See the [Codex plugin README](codex/README.md) for setup and migration.
+
 - **OpenCode search guardrail plugin (preview, `opencode` 0.1.0).**
   `opencode/tokensave-guardrail.ts` blocks native `grep`, `glob`, `bash`
   (OpenCode 1) and `shell` (OpenCode 2) calls that look like code-symbol

@@ -1,0 +1,14 @@
+{
+  "name": "tokensave",
+  "version": "0.1.0",
+  "description": "Explore local repositories with the TokenSave code graph.",
+  "repository": "https://github.com/tokensave-dev/tokensave-plugins",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "TokenSave",
+    "shortDescription": "Search and navigate indexed repositories.",
+    "developerName": "TokenSave"
+  }
+}
